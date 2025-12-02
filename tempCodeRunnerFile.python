@@ -1,0 +1,28 @@
+from __future__ import annotations
+import argparse
+
+#!/usr/bin/env python3
+"""
+Starter script: a minimal CLI "first file" example.
+Usage:
+    python Untitled-1.py --name Alice --loud
+"""
+
+
+
+def greet(name: str = "World", loud: bool = False) -> str:
+    """Return a greeting for name. If loud is True, return uppercase."""
+    msg = f"Hello, {name}!"
+    return msg.upper() if loud else msg
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Simple greeting CLI")
+    parser.add_argument("--name", "-n", default="World", help="Name to greet")
+    parser.add_argument("--loud", "-l", action="store_true", help="Shout the greeting")
+    args = parser.parse_args()
+    print(greet(args.name, args.loud))
+
+
+if __name__ == "__main__":
+    main()
